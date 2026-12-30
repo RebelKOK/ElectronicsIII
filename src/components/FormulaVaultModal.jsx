@@ -16,32 +16,56 @@ export default function FormulaVaultModal({ open, onClose, chapters }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
-  const items = useMemo(() => {
+  const { groups, totalCount } = useMemo(() => {
+    const q = query.trim().toLowerCase();
     const out = [];
+    let count = 0;
+
     chapters.forEach((ch) => {
       if (chFilter !== 'all' && ch.id !== chFilter) return;
+      const topicGroups = [];
+
       ch.topics.forEach((t) => {
-        (t.formulas || []).forEach((f, idx) => {
-          out.push({
+        const matched = (t.formulas || [])
+          .map((f, idx) => ({
             id: `${t.id}-vf-${idx}`,
-            chapterId: ch.id,
-            chapterShort: ch.shortTitle || ch.title,
+            orderNum: String(idx + 1).padStart(2, '0'),
             topicCode: t.code,
             topicTitle: t.shortTitle || t.title,
             ...f,
+          }))
+          .filter((f) => {
+            if (!q) return true;
+            return (
+              f.name.toLowerCase().includes(q) ||
+              (f.note || '').toLowerCase().includes(q) ||
+              f.topicTitle.toLowerCase().includes(q) ||
+              f.topicCode.toLowerCase().includes(q)
+            );
           });
-        });
+
+        if (matched.length > 0) {
+          topicGroups.push({
+            topicId: t.id,
+            topicCode: t.code,
+            topicTitle: t.shortTitle || t.title,
+            formulas: matched,
+          });
+          count += matched.length;
+        }
       });
+
+      if (topicGroups.length > 0) {
+        out.push({
+          chapterId: ch.id,
+          chapterTitle: ch.title,
+          chapterShort: ch.shortTitle || ch.title,
+          topics: topicGroups,
+        });
+      }
     });
-    const q = query.trim().toLowerCase();
-    if (!q) return out;
-    return out.filter(
-      (f) =>
-        f.name.toLowerCase().includes(q) ||
-        (f.note || '').toLowerCase().includes(q) ||
-        f.topicTitle.toLowerCase().includes(q) ||
-        f.topicCode.toLowerCase().includes(q)
-    );
+
+    return { groups: out, totalCount: count };
   }, [chapters, query, chFilter]);
 
   if (!open) return null;
@@ -75,15 +99,14 @@ export default function FormulaVaultModal({ open, onClose, chapters }) {
                 Global Formula Vault
               </h2>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                {items.length} exam-night formulas · click ? for RTL Arabic derivation note
+                {totalCount} problem-used formula{totalCount === 1 ? '' : 's'} · click ? for RTL Arabic derivation note
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="h-8 w-8 rounded-lg flex items-center justify-center cursor-pointer"
-            style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
+            className="icon-btn h-8 w-8"
             aria-label="Close Formula Vault"
           >
             <X size={17} />
@@ -118,12 +141,16 @@ export default function FormulaVaultModal({ open, onClose, chapters }) {
                 key={b.id}
                 type="button"
                 onClick={() => setChFilter(b.id)}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap cursor-pointer border"
-                style={{
-                  background: chFilter === b.id ? 'var(--accent)' : 'var(--bg-subtle)',
-                  color: chFilter === b.id ? 'var(--bg-app)' : 'var(--text-secondary)',
-                  borderColor: chFilter === b.id ? 'var(--accent)' : 'var(--border-hairline)',
-                }}
+                className="subtle-btn whitespace-nowrap"
+                style={
+                  chFilter === b.id
+                    ? {
+                        background: 'var(--accent-soft)',
+                        color: 'var(--accent-text)',
+                        borderColor: 'var(--accent)',
+                      }
+                    : undefined
+                }
               >
                 {b.label}
               </button>
@@ -131,40 +158,73 @@ export default function FormulaVaultModal({ open, onClose, chapters }) {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-3">
-          {items.length === 0 ? (
+        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+          {groups.length === 0 ? (
             <div className="text-center py-12 text-sm" style={{ color: 'var(--text-muted)' }}>
               No formulas match your filter.
             </div>
           ) : (
-            items.map((f) => (
-              <div key={f.id} className="paper-card p-3.5 flex items-center justify-between gap-3">
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-bold" style={{ color: 'var(--text-primary)' }}>
-                      <MathText text={f.name} />
-                    </span>
-                    <span
-                      className="text-[10.5px] font-mono px-2 py-0.5 rounded"
-                      style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
-                    >
-                      {f.topicCode}
-                    </span>
-                  </div>
-                  <MathBlock latex={f.latex} />
-                  {f.note && (
-                    <div className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                      <MathText text={f.note} />
+            groups.map((cg) => (
+              <section key={cg.chapterId} className="space-y-3">
+                <h3
+                  className="text-xs font-bold uppercase tracking-wider pb-1.5 border-b"
+                  style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline)' }}
+                >
+                  {cg.chapterTitle}
+                </h3>
+                <div className="space-y-3">
+                  {cg.topics.map((tg) => (
+                    <div key={tg.topicId} className="space-y-1.5">
+                      <div className="text-xs font-semibold flex items-center gap-2" style={{ color: 'var(--text-secondary)' }}>
+                        <span className="font-mono" style={{ color: 'var(--accent-text)' }}>
+                          {tg.topicCode}
+                        </span>
+                        <span>{tg.topicTitle}</span>
+                        <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                          {tg.formulas.length}
+                        </span>
+                      </div>
+                      <div className="paper-card overflow-hidden divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
+                        {tg.formulas.map((f) => (
+                          <div
+                            key={f.id}
+                            className="p-3.5 flex items-start justify-between gap-3"
+                            style={{ borderColor: 'var(--border-hairline)' }}
+                          >
+                            <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                              <span
+                                className="text-[11px] font-mono font-semibold pt-0.5 shrink-0 select-none"
+                                style={{ color: 'var(--text-muted)' }}
+                              >
+                                {f.orderNum}
+                              </span>
+                              <div className="min-w-0 flex-1 space-y-1">
+                                <div className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>
+                                  <MathText text={f.name} />
+                                </div>
+                                <MathBlock latex={f.latex} />
+                                {f.note && (
+                                  <div className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                                    <MathText text={f.note} />
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            <div className="shrink-0">
+                              <ArabicQuestionButton
+                                id={`vault-${f.id}`}
+                                title={`${f.topicCode} · ${f.name}`}
+                                explain={f.arabic}
+                                label={`Explain ${f.name} in Arabic`}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  ))}
                 </div>
-                <ArabicQuestionButton
-                  id={`vault-${f.id}`}
-                  title={f.name}
-                  explain={f.arabic}
-                  label={`Explain ${f.name} in Arabic`}
-                />
-              </div>
+              </section>
             ))
           )}
         </div>

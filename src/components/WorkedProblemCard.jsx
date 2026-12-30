@@ -3,15 +3,11 @@ import { MathBlock, MathText } from './MathText';
 import { ArabicQuestionButton } from './ArabicPopover';
 import SchematicDiagram from './SchematicDiagram';
 
-function getBadgeStyle(source) {
+function getSourceAccent(source) {
   const s = String(source || '').toLowerCase();
-  if (s.includes('lecture')) {
-    return { bg: 'var(--accent-soft)', color: 'var(--accent-text)', border: 'var(--accent)' };
-  }
-  if (s.includes('floyd')) {
-    return { bg: 'var(--success-bg)', color: 'var(--success)', border: 'var(--success-border)' };
-  }
-  return { bg: 'var(--priority-bg)', color: 'var(--priority-text)', border: 'var(--priority-border)' };
+  if (s.includes('lecture')) return 'var(--accent-text)';
+  if (s.includes('floyd')) return 'var(--success)';
+  return 'var(--warn)';
 }
 
 export default function WorkedProblemCard({
@@ -22,7 +18,7 @@ export default function WorkedProblemCard({
   ch2FocusMode,
   isPriorityChapter,
 }) {
-  const badge = getBadgeStyle(problem.source);
+  const sourceColor = getSourceAccent(problem.source);
 
   return (
     <article
@@ -32,18 +28,18 @@ export default function WorkedProblemCard({
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"
-              style={{ background: badge.bg, color: badge.color, borderColor: badge.border }}
-            >
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="font-semibold" style={{ color: sourceColor }}>
               {problem.source}
             </span>
             {problem.refNumber && (
-              <span className="text-xs font-mono" style={{ color: 'var(--text-muted)' }}>
-                {problem.refNumber}
-              </span>
+              <>
+                <span style={{ color: 'var(--text-muted)' }}>·</span>
+                <span className="font-mono" style={{ color: 'var(--text-muted)' }}>
+                  {problem.refNumber}
+                </span>
+              </>
             )}
           </div>
           <h3 className="text-lg font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
@@ -56,10 +52,10 @@ export default function WorkedProblemCard({
             <button
               type="button"
               onClick={() => onSimulate(problem.simulatorId)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+              className="subtle-btn"
               style={{
-                background: 'var(--accent)',
-                color: 'var(--bg-app)',
+                color: 'var(--accent-text)',
+                borderColor: 'color-mix(in srgb, var(--accent) 32%, transparent)',
               }}
             >
               <Play size={13} />
@@ -69,12 +65,16 @@ export default function WorkedProblemCard({
           <button
             type="button"
             onClick={() => onToggleBookmark(problem.id)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors"
-            style={{
-              background: bookmarked ? 'var(--priority-bg)' : 'var(--bg-subtle)',
-              color: bookmarked ? 'var(--priority-text)' : 'var(--text-secondary)',
-              borderColor: bookmarked ? 'var(--priority-border)' : 'var(--border-hairline)',
-            }}
+            className="subtle-btn"
+            style={
+              bookmarked
+                ? {
+                    background: 'var(--priority-bg)',
+                    color: 'var(--priority-text)',
+                    borderColor: 'var(--priority-border)',
+                  }
+                : undefined
+            }
             aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark problem'}
           >
             {bookmarked ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
@@ -110,11 +110,11 @@ export default function WorkedProblemCard({
             {(problem.given || []).map((g, i) => (
               <span
                 key={i}
-                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-mono border"
+                className="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono border"
                 style={{
                   background: 'var(--bg-surface)',
                   color: 'var(--text-primary)',
-                  borderColor: 'var(--border-strong)',
+                  borderColor: 'var(--border-hairline)',
                 }}
               >
                 <MathText text={g} />
@@ -184,7 +184,7 @@ export default function WorkedProblemCard({
             <div
               className="flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5"
               style={{
-                background: 'color-mix(in srgb, var(--accent-soft) 32%, var(--bg-surface))',
+                background: 'var(--bg-surface)',
                 border: '1px solid var(--border-hairline)',
               }}
             >
@@ -207,10 +207,11 @@ export default function WorkedProblemCard({
 
       {/* Final Answer */}
       <div
-        className="rounded-xl p-4 flex items-start gap-3"
+        className="rounded-lg p-4 flex items-start gap-3"
         style={{
           background: 'var(--success-bg)',
-          border: '1.5px solid var(--success-border)',
+          border: '1px solid var(--success-border)',
+          borderLeft: '3px solid var(--success)',
         }}
       >
         <CheckCircle2 size={20} className="shrink-0 mt-0.5" style={{ color: 'var(--success)' }} />

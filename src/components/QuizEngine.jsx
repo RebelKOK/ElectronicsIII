@@ -90,27 +90,30 @@ export default function QuizEngine({ topicId, questions = [], savedResults = {},
       >
         <div className="flex items-center gap-3">
           <div
-            className="h-11 w-11 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: stats.pct >= 80 && stats.answered === stats.total ? 'var(--success-bg)' : 'var(--accent-soft)', color: stats.pct >= 80 && stats.answered === stats.total ? 'var(--success)' : 'var(--accent-text)' }}
+            className="h-10 w-10 rounded-lg flex items-center justify-center shrink-0 border"
+            style={{
+              background: stats.pct >= 80 && stats.answered === stats.total ? 'var(--success-bg)' : 'var(--bg-subtle)',
+              color: stats.pct >= 80 && stats.answered === stats.total ? 'var(--success)' : 'var(--text-secondary)',
+              borderColor: stats.pct >= 80 && stats.answered === stats.total ? 'var(--success-border)' : 'var(--border-hairline)',
+            }}
           >
-            {stats.pct >= 80 && stats.answered === stats.total ? <Trophy size={22} /> : <Award size={22} />}
+            {stats.pct >= 80 && stats.answered === stats.total ? <Trophy size={19} /> : <Award size={19} />}
           </div>
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-              Live Quiz Score
+            <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+              Quiz Score
             </div>
             <div className="flex items-baseline gap-2.5">
               <span className="text-xl font-bold font-mono" style={{ color: 'var(--text-primary)' }}>
                 {stats.correct} / {stats.total}
               </span>
               <span
-                className="text-xs font-mono font-semibold px-2 py-0.5 rounded-full"
+                className="text-xs font-mono font-medium"
                 style={{
-                  background: stats.pct >= 70 ? 'var(--success-bg)' : 'var(--bg-subtle)',
-                  color: stats.pct >= 70 ? 'var(--success)' : 'var(--text-secondary)',
+                  color: stats.pct >= 70 && stats.answered > 0 ? 'var(--success)' : 'var(--text-muted)',
                 }}
               >
-                {stats.pct}% Accuracy
+                {stats.pct}% accuracy
               </span>
             </div>
           </div>
@@ -121,10 +124,10 @@ export default function QuizEngine({ topicId, questions = [], savedResults = {},
             <button
               type="button"
               onClick={handleRetryMissed}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold cursor-pointer border transition-colors"
+              className="subtle-btn"
               style={{
-                background: 'var(--error-bg)',
                 color: 'var(--error)',
+                background: 'var(--error-bg)',
                 borderColor: 'var(--error-border)',
               }}
             >
@@ -136,12 +139,7 @@ export default function QuizEngine({ topicId, questions = [], savedResults = {},
             <button
               type="button"
               onClick={() => onResetTopic(topicId)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium cursor-pointer border"
-              style={{
-                background: 'var(--bg-subtle)',
-                color: 'var(--text-secondary)',
-                borderColor: 'var(--border-hairline)',
-              }}
+              className="subtle-btn"
             >
               <RotateCcw size={13} />
               <span>Reset Quiz</span>
@@ -182,8 +180,8 @@ export default function QuizEngine({ topicId, questions = [], savedResults = {},
                 </div>
                 {q.type && (
                   <span
-                    className="text-[10.5px] font-semibold uppercase px-2 py-0.5 rounded-full shrink-0"
-                    style={{ background: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
+                    className="text-[10.5px] font-mono uppercase tracking-wide shrink-0 mt-0.5"
+                    style={{ color: 'var(--text-muted)' }}
                   >
                     {q.type}
                   </span>
@@ -197,8 +195,7 @@ export default function QuizEngine({ topicId, questions = [], savedResults = {},
                   const showCorrect = isAnswered && isCorrectOpt;
                   const showWrong = isSelected && !res.correct;
 
-                  let cls =
-                    'w-full text-left px-3.5 py-2.5 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer text-sm';
+                  let cls = 'quiz-option';
                   if (showCorrect) cls += ' quiz-correct';
                   else if (showWrong) cls += ' quiz-wrong';
 
@@ -207,15 +204,6 @@ export default function QuizEngine({ topicId, questions = [], savedResults = {},
                       key={`${optIdx}-${shakeKey[`${q.id}-${optIdx}`] || 0}`}
                       type="button"
                       className={cls}
-                      style={
-                        !showCorrect && !showWrong
-                          ? {
-                              background: 'var(--bg-subtle)',
-                              borderColor: 'var(--border-hairline)',
-                              color: 'var(--text-primary)',
-                            }
-                          : { color: 'var(--text-primary)' }
-                      }
                       onClick={() => handleSelect(q, optIdx)}
                     >
                       <div className="flex items-start gap-2.5 min-w-0">

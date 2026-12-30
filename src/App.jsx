@@ -140,8 +140,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="h-9 w-9 flex items-center justify-center rounded-lg shrink-0 cursor-pointer"
-              style={{ background: 'var(--bg-subtle)', color: 'var(--text-primary)' }}
+              className="icon-btn h-9 w-9 shrink-0"
               aria-label="Open navigation menu"
             >
               <Menu size={18} />
@@ -154,8 +153,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setVaultOpen(true)}
-              className="h-9 w-9 flex items-center justify-center rounded-lg shrink-0 cursor-pointer"
-              style={{ background: 'var(--accent-soft)', color: 'var(--accent-text)' }}
+              className="icon-btn h-9 w-9 shrink-0"
               aria-label="Open Formula Vault"
             >
               <Library size={17} />

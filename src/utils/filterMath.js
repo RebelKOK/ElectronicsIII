@@ -136,7 +136,7 @@ export function evalSallenKeyHPF(f, fc, df) {
   return {
     mag,
     magDb: 20 * Math.log10(Math.max(mag, 1e-8)),
-    phaseDeg: cArgDeg(cDiv([gain0 * u * u, 0], den)),
+    phaseDeg: cArgDeg(h),
     gain0,
   };
 }
@@ -191,8 +191,8 @@ export const BUTTERWORTH_TABLE = [
     order: 3,
     rollOff: -60,
     stages: [
-      { name: '1st Stage (2 poles)', df: 1.0, ratio: 'R1/R2 = 1.000' },
-      { name: '2nd Stage (1 pole)', df: 1.0, ratio: 'R3/R4 = 1.000 (or Follower)' },
+      { name: '1st Stage (1 pole)', df: null, ratio: 'Unity Follower' },
+      { name: '2nd Stage (2 poles)', df: 1.0, ratio: 'R1/R2 = 1.000' },
     ],
   },
   {
@@ -207,9 +207,9 @@ export const BUTTERWORTH_TABLE = [
     order: 5,
     rollOff: -100,
     stages: [
-      { name: '1st Stage (2 poles)', df: 1.0, ratio: 'R1/R2 = 1.000' },
-      { name: '2nd Stage (2 poles)', df: 1.618, ratio: 'R3/R4 = 0.382' },
-      { name: '3rd Stage (1 pole)', df: 0.618, ratio: 'R5/R6 = 1.382' },
+      { name: '1st Stage (1 pole)', df: null, ratio: 'Unity Follower' },
+      { name: '2nd Stage (2 poles)', df: 1.618, ratio: 'R1/R2 = 0.382' },
+      { name: '3rd Stage (2 poles)', df: 0.618, ratio: 'R3/R4 = 1.382' },
     ],
   },
   {

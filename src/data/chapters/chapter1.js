@@ -122,6 +122,27 @@ export default {
       ],
       "formulas": [
         {
+          "name": "Linear CMRR",
+          "latex": "\\text{CMRR} = \\left|\\frac{A_{ol}}{A_{cm}}\\right| = \\left|\\frac{A_d}{A_{cm}}\\right|",
+          "note": "Ratio of open-loop (or differential) gain to common-mode gain (unitless).",
+          "arabic": {
+            "what": "عرّفنا نسبة رفض النمط المشترك (CMRR) كنسبة الكسب التفاضلي إلى كسب النمط المشترك.",
+            "why": "حتى نقيس كفاءة الأوب-آمب في تكبير الإشارة المطلوبة ورفض الضوضاء المشتركة؛ كلما كبرت النسبة كان الأداء أفضل.",
+            "numbers": "الكسبان بلا وحدات (أو كلاهما V/V)، فتطلع النتيجة عدداً موجباً بلا وحدة وغالباً كبير جداً مثل 10⁴ أو 5× 10⁵."
+          }
+        },
+        {
+          "name": "CMRR in Decibels",
+          "latex": "\\text{CMRR}_{\\text{dB}} = 20\\log_{10}(\\text{CMRR})",
+          "note": "Inverse form: $\\text{CMRR} = 10^{\\text{CMRR}_{\\text{dB}}/20}$.",
+          "arabic": {
+            "what": "حولنا قيمة CMRR الخطية إلى وحدة الديسيبل (dB) باستخدام لوغاريتم الأساس 10 مضروباً في 20.",
+            "why": "لأن قيم CMRR الحقيقية ضخمة جداً (آلاف إلى ملايين)، فالتعبير بالـ dB يسهّل المقارنة وقراءة الـ datasheet.",
+            "numbers": "نضرب في 20 (وليس 10) لأن CMRR نسبة جهد وليست نسبة قدرة؛ وللتحويل العكسي نستخدم 10^(dB/20).",
+            "examTrap": "خطأ شائع جداً: استخدام 10log₁₀ بدل 20log₁₀! تذكّر دائماً: الجهود تأخذ معامل 20."
+          }
+        },
+        {
           "name": "Differential Input Voltage",
           "latex": "v_d = v_{id} = v_2 - v_1 = v_+ - v_-",
           "note": "Difference between non-inverting and inverting input potentials.",
@@ -153,37 +174,6 @@ export default {
             "examTrap": "في المسائل اللي ما تحدد إشارة الضوضاء، قد يُكتب الخطأ بصورة ± A_cm V_cm كأقصى خطأ متوقع."
           }
         },
-        {
-          "name": "Linear CMRR",
-          "latex": "\\text{CMRR} = \\left|\\frac{A_{ol}}{A_{cm}}\\right| = \\left|\\frac{A_d}{A_{cm}}\\right|",
-          "note": "Ratio of open-loop (or differential) gain to common-mode gain (unitless).",
-          "arabic": {
-            "what": "عرّفنا نسبة رفض النمط المشترك (CMRR) كنسبة الكسب التفاضلي إلى كسب النمط المشترك.",
-            "why": "حتى نقيس كفاءة الأوب-آمب في تكبير الإشارة المطلوبة ورفض الضوضاء المشتركة؛ كلما كبرت النسبة كان الأداء أفضل.",
-            "numbers": "الكسبان بلا وحدات (أو كلاهما V/V)، فتطلع النتيجة عدداً موجباً بلا وحدة وغالباً كبير جداً مثل 10⁴ أو 5× 10⁵."
-          }
-        },
-        {
-          "name": "CMRR in Decibels",
-          "latex": "\\text{CMRR}_{\\text{dB}} = 20\\log_{10}(\\text{CMRR})",
-          "note": "Logarithmic voltage-ratio expression; invert using $\\text{CMRR} = 10^{\\text{CMRR}_{\\text{dB}}/20}$.",
-          "arabic": {
-            "what": "حولنا قيمة CMRR الخطية إلى وحدة الديسيبل (dB) باستخدام لوغاريتم الأساس 10 مضروباً في 20.",
-            "why": "لأن قيم CMRR الحقيقية ضخمة جداً (آلاف إلى ملايين)، فالتعبير بالـ dB يسهّل المقارنة وقراءة الـ datasheet.",
-            "numbers": "نضرب في 20 (وليس 10) لأن CMRR نسبة جهد وليست نسبة قدرة؛ وللتحويل العكسي نستخدم 10^(dB/20).",
-            "examTrap": "خطأ شائع جداً: استخدام 10log₁₀ بدل 20log₁₀! تذكّر دائماً: الجهود تأخذ معامل 20."
-          }
-        },
-        {
-          "name": "Output Voltage Expressed via CMRR",
-          "latex": "V_o = A_d V_d \\left(1 + \\frac{1}{\\text{CMRR}} \\cdot \\frac{V_{cm}}{V_d}\\right)",
-          "note": "Directly reveals the fractional common-mode error term $\\frac{V_{cm}}{\\text{CMRR}\\cdot V_d}$.",
-          "arabic": {
-            "what": "عدنا كتابة معادلة الخرج بدلالة CMRR لإظهار نسبة الخطأ الناتجة عن النمط المشترك بشكل مباشر.",
-            "why": "تفيد بحساب النسبة المئوية للخطأ بالخرج بسرعة عند مقارنة V_cm مع V_d.",
-            "numbers": "تأكد إن V_cm و V_d بنفس الوحدة قبل القسمة، واستخدم CMRR الخطية (وليس قيمة الـ dB!) داخل القوس."
-          }
-        }
       ],
       "problems": [
         {
@@ -542,28 +532,6 @@ export default {
       ],
       "formulas": [
         {
-          "name": "Ideal Op-Amp Golden Rules",
-          "latex": "i_+ = i_- = 0, \\qquad v_+ \\approx v_-",
-          "note": "Valid only with negative feedback and unsaturated output ($|V_o| < V_{sat}$).",
-          "arabic": {
-            "what": "كتبنا القاعدتين الذهبيتين لتحليل الأوب-آمب المثالي: تيار الداخلين صفر وجهدهما متساوٍ.",
-            "why": "لأن مقاومة الدخل ضخمة جداً (r_d → ∞) والكسب المفتوح هائل جداً (A_ol → ∞) مع وجود تغذية راجعة سالبة.",
-            "numbers": "إذا كان الطرف الموجب مربوطاً بالأرض (0 V)، يصبح الطرف السالب أرضي افتراضي (Virtual Ground) جهده 0 V لكن لا يمرر تياراً للأرض.",
-            "examTrap": "ممنوع تطبيق v_+ = v_- في المقارن (Comparator) أو قداحة شميت (Schmitt Trigger) لأن ما بيهم تغذية راجعة سالبة!"
-          }
-        },
-        {
-          "name": "Inverting Amplifier Closed-Loop Gain",
-          "latex": "A_{v(\\text{inv})} = \\frac{v_o}{v_i} = -\\frac{R_f}{R_1}, \\qquad Z_{in} = R_1",
-          "note": "Negative sign denotes $180^\\circ$ phase inversion; $Z_{in}$ is set directly by $R_1$.",
-          "arabic": {
-            "what": "قانون كسب المكبر العاكس وممانعة دخله.",
-            "why": "لأن التيار المار في R_1 يساوي v_i/R_1 وبما أن i_- = 0 فهو نفسه يمر في R_f نحو الخرج فيعطي v_o = -i_1 R_f.",
-            "numbers": "يجب وضع R_f و R_1 بنفس الوحدة (كلاهما kΩ أو كلاهما Ω) حتى تُختصر الوحدات ويطلع الكسب بدون وحدة.",
-            "examTrap": "لا تنسى الإشارة السالبة! وهي تعني فرق طور 180^° بين الدخل والخرج."
-          }
-        },
-        {
           "name": "T-Network Inverting Amplifier Gain",
           "latex": "A_v = \\frac{v_o}{v_i} = -\\frac{R_2}{R_1}\\left(1 + \\frac{R_4}{R_2} + \\frac{R_4}{R_3}\\right)",
           "note": "Equivalent effective feedback resistance is $R_{f(\\text{eq})} = R_2 + R_4 + \\frac{R_2 R_4}{R_3}$.",
@@ -571,6 +539,17 @@ export default {
             "what": "قانون كسب المكبر العاكس المزوّد بشبكة T في مسار التغذية الراجعة.",
             "why": "لتحقيق كسب عالٍ جداً باستعمال مقاومات عملية متوسطة القيمة بدل مقاومة واحدة ضخمة بوحدة MΩ تسبب ضوضاء وتأثر بالرطوبة.",
             "numbers": "كل المقاومات R_1, R_2, R_3, R_4 تُعوّض بنفس الوحدة (kΩ)؛ لاحظ أن العامل الإضافي (1 + R_4/R_2 + R_4/R_3) يضاعف الكسب الأساسي -R_2/R_1."
+          }
+        },
+        {
+          "name": "Inverting Amplifier Closed-Loop Gain",
+          "latex": "A_{v(\\text{inv})} = \\frac{v_o}{v_i} = -\\frac{R_f}{R_1}, \\qquad Z_{in} = R_1",
+          "note": "Rearranged in Ex. 3 as $R_2 = |A_v|R_1$ (with $R_f = R_2$).",
+          "arabic": {
+            "what": "قانون كسب المكبر العاكس وممانعة دخله.",
+            "why": "لأن التيار المار في R_1 يساوي v_i/R_1 وبما أن i_- = 0 فهو نفسه يمر في R_f نحو الخرج فيعطي v_o = -i_1 R_f.",
+            "numbers": "يجب وضع R_f و R_1 بنفس الوحدة (كلاهما kΩ أو كلاهما Ω) حتى تُختصر الوحدات ويطلع الكسب بدون وحدة.",
+            "examTrap": "لا تنسى الإشارة السالبة! وهي تعني فرق طور 180^° بين الدخل والخرج."
           }
         },
         {
@@ -584,26 +563,6 @@ export default {
             "examTrap": "انتبه: هذا الكسب يُسمّى أيضاً كسب الضوضاء (Noise Gain)، ولا يمكن جعله أقل من 1 (عكس المكبر العاكس)."
           }
         },
-        {
-          "name": "Feedback Fraction & Loop Gain",
-          "latex": "B = \\frac{R_1}{R_1 + R_f}, \\qquad A_{cl(\\text{ni})} = \\frac{1}{B} = 1 + \\frac{R_f}{R_1}",
-          "note": "Connects circuit resistors to classic feedback theory ($A_{cl} = A_{ol}/(1 + A_{ol}B) \\approx 1/B$).",
-          "arabic": {
-            "what": "ربطنا نسب المقاومات بمعامل التغذية الراجعة B (Attenuation Factor).",
-            "why": "حتى نحلل الاستقرار وعرض النطاق (Bandwidth) ومعادلة الكسب الدقيق باستخدام نظرية التغذية الراجعة.",
-            "numbers": "قيمة B دائماً تقع بين 0 و 1، فمقلوبها 1/B يطلع أكبر أو يساوي 1."
-          }
-        },
-        {
-          "name": "Exact Finite-$A_{ol}$ Inverting Gain",
-          "latex": "A_{cl} = \\frac{-R_f/R_1}{1 + \\dfrac{1 + R_f/R_1}{A_{ol}}}",
-          "note": "Shows accuracy error when $A_{ol}$ is finite rather than infinite.",
-          "arabic": {
-            "what": "الصيغة الدقيقة لكسب المكبر العاكس عند أخذ القيمة المحدودة لـ A_ol بالحسبان.",
-            "why": "تبيّن متى يبدأ التقريب المثالي يفقد دقته (عند الترددات العالية أو الكسب العالي جداً حيث يصغر A_ol).",
-            "numbers": "عندما يكون A_ol ≫ (1 + R_f/R_1) يصير الكسر الصغير بالمقام مقارباً للصفر ونرجع للقانون المثالي -R_f/R_1."
-          }
-        }
       ],
       "problems": [
         {
@@ -1020,21 +979,11 @@ export default {
         {
           "name": "General Weighted Summing Amplifier (Scaling Adder)",
           "latex": "V_{out} = -R_f\\left(\\frac{V_1}{R_1} + \\frac{V_2}{R_2} + \\cdots + \\frac{V_n}{R_n}\\right)",
-          "note": "Each input receives its own independent gain $-R_f / R_k$.",
+          "note": "Special unity case: $R_1 = \\dots = R_f \\implies V_{out} = -(V_1 + \\dots + V_n)$.",
           "arabic": {
             "what": "كتبنا معادلة جامع الجهود الموزون (Scaling Adder) كمجموع التيارات مضروباً في -R_f.",
             "why": "لأن جميع التيارات تتجمع عند الأرضي الافتراضي (0 V) وتمر معاً داخل مقاومة التغذية الراجعة R_f.",
             "numbers": "وحّد وحدات المقاومات (kΩ)؛ كل نسبة R_f/R_k تكون بلا وحدة وتضرب جهد مدخلها فقط."
-          }
-        },
-        {
-          "name": "Unity-Gain Summing Amplifier",
-          "latex": "V_{out} = -(V_1 + V_2 + \\cdots + V_n) \\quad (R_1 = R_2 = \\cdots = R_f)",
-          "note": "Special case when every input resistor equals $R_f$.",
-          "arabic": {
-            "what": "المعادلة المبسطة للجمع المباشر مع قلب الإشارة عندما تتساوى كل المقاومات.",
-            "why": "لأن كل نسبة R_f/R_k تصبح تساوي 1.",
-            "numbers": "اجمع الجهود الجبرية مع الانتباه لإشارة كل جهد (+ أو -) ثم اقلب إشارة الناتج الكلي."
           }
         },
         {
@@ -1048,16 +997,6 @@ export default {
           }
         },
         {
-          "name": "General Difference Amplifier Output (Superposition)",
-          "latex": "v_o = \\left(1 + \\frac{R_2}{R_1}\\right)\\left(\\frac{R_4/R_3}{1 + R_4/R_3}\\right)v_{I2} - \\frac{R_2}{R_1}v_{I1}",
-          "note": "Valid even when resistors are mismatched ($k_2 v_{I2} - k_1 v_{I1}$).",
-          "arabic": {
-            "what": "معادلة خرج المكبر التفاضلي العامة باستخدام مبدأ التراكب (Superposition).",
-            "why": "مهمة جداً في مسائل عدم تطابق المقاومات وحساب CMRR العملي للمكبر التفاضلي.",
-            "numbers": "لاحظ أن المعامل الأول (k_2) يمثل مجزّئ جهد R_4/(R_3+R_4) مضروباً في الكسب غير العاكس (1 + R_2/R_1)."
-          }
-        },
-        {
           "name": "Balanced Difference Amplifier",
           "latex": "v_o = \\frac{R_2}{R_1}(v_{I2} - v_{I1}) \\quad \\left(\\text{when } \\frac{R_2}{R_1} = \\frac{R_4}{R_3}\\right)",
           "note": "Exact balance cancels common-mode signals completely ($A_{cm} = 0$).",
@@ -1065,6 +1004,16 @@ export default {
             "what": "معادلة المكبر التفاضلي المتوازن عند تحقق شرط تطابق النسب R_2/R_1 = R_4/R_3.",
             "why": "عند التوازن يصبح k_2 = k_1 = R_2/R_1 فتختفي أي مركبة مشتركة ويُكبّر الفرق فقط.",
             "numbers": "غالباً نختار R_1 = R_3 و R_2 = R_4 لتحقيق التوازن بسهولة."
+          }
+        },
+        {
+          "name": "General Difference Amplifier Output (Superposition)",
+          "latex": "v_o = \\left(1 + \\frac{R_2}{R_1}\\right)\\left(\\frac{R_4/R_3}{1 + R_4/R_3}\\right)v_{I2} - \\frac{R_2}{R_1}v_{I1}",
+          "note": "Valid even when resistors are mismatched ($k_2 v_{I2} - k_1 v_{I1}$).",
+          "arabic": {
+            "what": "معادلة خرج المكبر التفاضلي العامة باستخدام مبدأ التراكب (Superposition).",
+            "why": "مهمة جداً في مسائل عدم تطابق المقاومات وحساب CMRR العملي للمكبر التفاضلي.",
+            "numbers": "لاحظ أن المعامل الأول (k_2) يمثل مجزّئ جهد R_4/(R_3+R_4) مضروباً في الكسب غير العاكس (1 + R_2/R_1)."
           }
         },
         {
@@ -1077,7 +1026,7 @@ export default {
             "numbers": "عوضنا v_I2 = v_cm + v_d/2 و v_I1 = v_cm - v_d/2 وجمعنا معاملات v_d و v_cm.",
             "examTrap": "انتبه: لو عوضت k_2 = k_1 يطلع A_cm = 0 و CMRR = ∞ (تأكيد منطقي!)."
           }
-        }
+        },
       ],
       "problems": [
         {
@@ -1584,16 +1533,6 @@ export default {
       ],
       "formulas": [
         {
-          "name": "Ideal Integrator Output",
-          "latex": "V_{out}(t) = -\\frac{1}{R_i C}\\int_0^t V_{in}(t)\\,dt + V_{out}(0)",
-          "note": "Time constant is $\\tau = R_i C$; $V_{out}(0)$ is the initial voltage on $C$.",
-          "arabic": {
-            "what": "المعادلة العامة لخرج المكامل المثالي كتكامل زمني لجهد الدخل مضروباً بـ -1/(R_i C).",
-            "why": "لأن تيار الدخل V_in/R_i يشحن المتسعة C فيزداد جهدها مع الزمن عكس قطبية الخرج.",
-            "numbers": "يجب تحويل R_i إلى Ω و C إلى Farad (F)؛ مثلاً 100 kΩ × 0.01 μF = 10⁵ × 10⁻⁸ = 10⁻³ s = 1 ms."
-          }
-        },
-        {
           "name": "Integrator Ramp Rate (Constant/Pulse Input)",
           "latex": "\\frac{\\Delta V_{out}}{\\Delta t} = -\\frac{V_{in}}{R_i C} \\implies \\Delta V_{out} = -\\frac{V_{in} \\cdot \\Delta t}{R_i C}",
           "note": "Positive DC input creates a negative-going ramp; negative input creates a positive-going ramp.",
@@ -1602,16 +1541,6 @@ export default {
             "why": "لأن تكامل الرقم الثابت V_in خلال زمن Δ t هو ببساطة V_in · Δ t.",
             "numbers": "تذكر: لو V_in موجب يطلع الميل سالب (ينزل للأسفل) لأن المكامل عاكس!",
             "examTrap": "انتبه لتحويل عرض النبضة Δ t من ms أو μs إلى ثوانٍ (s) ليتوافق مع R_i C."
-          }
-        },
-        {
-          "name": "Practical Integrator DC Gain & Break Frequency",
-          "latex": "A_{v(\\text{DC})} = -\\frac{R_f}{R_i}, \\qquad f_c = \\frac{1}{2\\pi R_f C}",
-          "note": "True integration occurs cleanly for frequencies $f \\ge 10 f_c$. Choose $R_f \\ge 10 R_i$.",
-          "arabic": {
-            "what": "كسب التيار المستمر وتردد القطع السفلي للمكامل العملي بعد ربط R_f بالتوازي مع C.",
-            "why": "لمنع تشبع الخرج بالـ DC الناتج من جهد الانزياح V_IO وتيار الانحياز I_IB.",
-            "numbers": "شرط التصميم الشائع أن تكون R_f ≥ 10 R_i، ويعمل المكامل بدقة فوق 10 f_c."
           }
         },
         {
@@ -1626,25 +1555,15 @@ export default {
           }
         },
         {
-          "name": "Sinusoidal Transfer Functions",
-          "latex": "H_{\\text{int}}(j\\omega) = -\\frac{1}{j\\omega R_i C}, \\qquad H_{\\text{diff}}(j\\omega) = -j\\omega R_f C",
-          "note": "Integrator rolls off at $-20\\text{ dB/dec}$; differentiator rises at $+20\\text{ dB/dec}$.",
+          "name": "Practical Integrator DC Gain & Break Frequency",
+          "latex": "A_{v(\\text{DC})} = -\\frac{R_f}{R_i}, \\qquad f_c = \\frac{1}{2\\pi R_f C}",
+          "note": "Unity-gain integration frequency: $f_0 = 1/(2\\pi R_i C)$; clean integration for $f \\ge 10 f_c$.",
           "arabic": {
-            "what": "دالتا التحويل الترددية للمكامل والمفاضل للموجات الجيبية.",
-            "why": "تبيّن كيف يتناقص كسب المكامل مع زيادة التردد (يشبه LPF) وكيف يزداد كسب المفاضل (يشبه HPF).",
-            "numbers": "ω = 2π f بوحدة rad/s؛ وتردد الكسب الوحيد للمكامل هو f_0 = 1/(2π R_i C)."
+            "what": "كسب التيار المستمر وتردد القطع السفلي للمكامل العملي بعد ربط R_f بالتوازي مع C.",
+            "why": "لمنع تشبع الخرج بالـ DC الناتج من جهد الانزياح V_IO وتيار الانحياز I_IB.",
+            "numbers": "شرط التصميم الشائع أن تكون R_f ≥ 10 R_i، ويعمل المكامل بدقة فوق 10 f_c."
           }
         },
-        {
-          "name": "Practical Differentiator Upper Break Frequency",
-          "latex": "f_c = \\frac{1}{2\\pi R_i C}, \\qquad |A_{v(\\text{HF})}| = \\frac{R_f}{R_i}",
-          "note": "Adding series input resistor $R_i$ limits high-frequency noise gain and prevents oscillation.",
-          "arabic": {
-            "what": "تردد القطع العلوي وسقف الكسب عند الترددات العالية للمفاضل العملي.",
-            "why": "لأن المتسعة وحدها تصبح قصراً (X_C → 0) عند التردد العالي فتكبر الضوضاء إلى ما لا نهاية.",
-            "numbers": "يُحافظ على التفاضل السليم عند الترددات f ≤ 0.1 f_c."
-          }
-        }
       ],
       "problems": [
         {
@@ -2087,26 +2006,6 @@ export default {
             "examTrap": "نسيان إضافة 0.7 V للزينر المنحاز أمامياً خطأ شائع جداً في أسئلة الاختيارات!"
           }
         },
-        {
-          "name": "Asymmetric Zener Bounding",
-          "latex": "+V_{out(\\max)} = +(V_{Z1} + 0.7\\text{ V}), \\qquad -V_{out(\\max)} = -(V_{Z2} + 0.7\\text{ V})",
-          "note": "Different Zener ratings yield different positive and negative clamping levels.",
-          "arabic": {
-            "what": "التقييد غير المتماثل عند استعمال زينرين بجهدين مختلفين V_Z1 و V_Z2.",
-            "why": "للحصول مثلاً على خرج متوافق مع TTL (+5 V تقريباً وسالب صغير) بمقارن واحد.",
-            "numbers": "تأكد من اتجاه كل زينر على الرسم حتى لا تعكس الحدين الموجب والسالب."
-          }
-        },
-        {
-          "name": "Voltage Follower Buffer Parameters",
-          "latex": "A_v = 1, \\qquad Z_{in} \\approx (1 + A_{ol}) r_d \\to \\infty, \\qquad Z_{out} \\approx \\frac{r_o}{1 + A_{ol}} \\to 0",
-          "note": "Eliminates voltage-divider loading error between high-$R_s$ sensors and low-$R_L$ loads.",
-          "arabic": {
-            "what": "معاملات تابع الجهد (Buffer): كسب يساوي 1، ممانعة دخل هائلة جداً، وممانعة خرج شبه صفر.",
-            "why": "لأن التغذية الراجعة 100% (B = 1) تضرب r_d في (1 + A_ol) وتقسم r_o على (1 + A_ol).",
-            "numbers": "مثلاً لو r_d = 2 MΩ و A_ol = 100,000، فتصير Z_in ≈ 200 GΩ نظرياً!"
-          }
-        }
       ],
       "problems": [
         {
@@ -2534,17 +2433,6 @@ export default {
           }
         },
         {
-          "name": "Output Offset Due to $V_{IO}$",
-          "latex": "V_{O(V_{IO})} = V_{IO}\\left(1 + \\frac{R_f}{R_1}\\right)",
-          "note": "Uses noise gain $1 + R_f/R_1$ for BOTH inverting and non-inverting amplifiers.",
-          "arabic": {
-            "what": "الخطأ بالخرج الناتج من جهد الانزياح الداخل V_IO.",
-            "why": "لأن V_IO يُنمذج كمصدر جهد صغير على الطرف (+)، فيرى كسب المكبر غير العاكس (1 + R_f/R_1) حتى لو الدائرة عاكسة!",
-            "numbers": "حوّل V_IO من mV إلى V (أو اترك الناتج بالـ mV مباشرة).",
-            "examTrap": "أكبر فخ بهذا الموضوع: ضرب V_IO في R_f/R_1 فقط! الصحيح دائماً (1 + R_f/R_1)."
-          }
-        },
-        {
           "name": "Uncompensated Bias-Current Output Offset",
           "latex": "V_{O(IB,\\text{uncomp})} = I_{IB} R_f",
           "note": "Applies when no compensation resistor $R_c$ is placed in the non-inverting lead.",
@@ -2565,6 +2453,17 @@ export default {
           }
         },
         {
+          "name": "Output Offset Due to $V_{IO}$",
+          "latex": "V_{O(V_{IO})} = V_{IO}\\left(1 + \\frac{R_f}{R_1}\\right)",
+          "note": "Uses noise gain $1 + R_f/R_1$ for BOTH inverting and non-inverting amplifiers.",
+          "arabic": {
+            "what": "الخطأ بالخرج الناتج من جهد الانزياح الداخل V_IO.",
+            "why": "لأن V_IO يُنمذج كمصدر جهد صغير على الطرف (+)، فيرى كسب المكبر غير العاكس (1 + R_f/R_1) حتى لو الدائرة عاكسة!",
+            "numbers": "حوّل V_IO من mV إلى V (أو اترك الناتج بالـ mV مباشرة).",
+            "examTrap": "أكبر فخ بهذا الموضوع: ضرب V_IO في R_f/R_1 فقط! الصحيح دائماً (1 + R_f/R_1)."
+          }
+        },
+        {
           "name": "Total Worst-Case DC Output Offset Voltage",
           "latex": "V_{O(\\text{total})} = V_{IO}\\left(1 + \\frac{R_f}{R_1}\\right) + I_{\\text{err}} R_f",
           "note": "Set $I_{\\text{err}} = I_{IB}$ (uncompensated) or $I_{\\text{err}} = I_{IO}$ (compensated).",
@@ -2573,7 +2472,7 @@ export default {
             "why": "لأننا في أسوأ حالة (Worst-case) نفترض إن القطبية العشوائية لكلا الخطأين تتجمع بنفس الاتجاه.",
             "numbers": "اجمع الحدين بنفس الوحدة (كلاهما mV أو كلاهما V)!"
           }
-        }
+        },
       ],
       "problems": [
         {
@@ -2927,37 +2826,6 @@ export default {
       ],
       "formulas": [
         {
-          "name": "Open-Loop Single-Pole Magnitude Response",
-          "latex": "A_{ol}(f) = \\frac{A_{ol(\\text{mid})}}{\\sqrt{1 + (f / f_{c(ol)})^2}}",
-          "note": "Drops to $0.707\\,A_{ol(\\text{mid})}$ ($-3\\text{ dB}$) at $f_{c(ol)}$, then rolls off at $-20\\text{ dB/dec}$.",
-          "arabic": {
-            "what": "معادلة استجابة الكسب المفتوح مع التردد لمكبر ذي قطب سائد واحد.",
-            "why": "لأن متسعة التعويض الداخلية تُنشئ مرشح تمرير منخفض من الدرجة الأولى.",
-            "numbers": "عند f = f_c(ol) يصبح المقام √(2) = 1.414 أي هبوط بمقدار -3 dB."
-          }
-        },
-        {
-          "name": "Gain-Bandwidth Product (GBW / $f_T$)",
-          "latex": "f_T = \\text{GBW} = A_{ol(\\text{mid})} \\cdot f_{c(ol)} = A_{cl} \\cdot f_{cl}",
-          "note": "Constant across the $-20\\text{ dB/dec}$ roll-off region.",
-          "arabic": {
-            "what": "حاصل ضرب الكسب في عرض النطاق (GBW) وهو ثابت ويساوي تردد الكسب الوحيد f_T.",
-            "why": "يمثّل المقايضة الأساسية: تريد كسب أكبر؟ يخف عرض النطاق بنفس النسبة!",
-            "numbers": "مثلاً للـ 741: A_ol = 100,000 و f_c(ol) = 10 Hz ⇒ f_T = 10⁵ × 10 = 1 MHz."
-          }
-        },
-        {
-          "name": "Closed-Loop Small-Signal Bandwidth",
-          "latex": "f_{cl} = \\frac{f_T}{A_{\\text{noise}}} = \\frac{f_T}{1 + R_f/R_1}",
-          "note": "Uses noise gain $1 + R_f/R_1$ for BOTH non-inverting and inverting amplifiers.",
-          "arabic": {
-            "what": "عرض النطاق المغلق للإشارة الصغيرة (f_cl).",
-            "why": "لأن استقرار وحلقة التغذية الراجعة تعتمد على معامل B = R_1/(R_1+R_f) أي 1/B = 1 + R_f/R_1 حتى للمكبر العاكس!",
-            "numbers": "حوّل f_T إلى Hz (مثلاً 1 MHz = 10⁶ Hz) واقسم على 1 + R_f/R_1.",
-            "examTrap": "فخ امتحاني لطيف: للمكبر العاكس بكسب -9، عرض النطاق هو f_T / 10 وليس f_T / 9!"
-          }
-        },
-        {
           "name": "Slew Rate Definition",
           "latex": "SR = \\left.\\frac{\\Delta V_{out}}{\\Delta t}\\right|_{\\max} \\quad \\left[\\text{V}/\\mu\\text{s}\\right]",
           "note": "For standard 10%→90% rise-time measurements, $\\Delta V = 0.8\\,V_{pp}$.",
@@ -2969,26 +2837,27 @@ export default {
           }
         },
         {
-          "name": "Maximum Slope of a Sinusoidal Output",
-          "latex": "\\left.\\frac{dv_o}{dt}\\right|_{\\max} = 2\\pi f V_p",
-          "note": "Occurs at the zero crossings of $v_o(t) = V_p \\sin(2\\pi f t)$.",
+          "name": "Closed-Loop Small-Signal Bandwidth",
+          "latex": "f_{cl} = \\frac{f_T}{A_{\\text{noise}}} = \\frac{f_T}{1 + R_f/R_1}",
+          "note": "For non-inverting stages $A_{\\text{noise}} = A_{cl} = 1 + R_f/R_1$.",
           "arabic": {
-            "what": "أقصى ميل (سرعة تغير) للموجة الجيبية ويحدث لحظة عبورها الصفر.",
-            "why": "لأن مشتقة V_p sin(2π f t) هي 2π f V_p cos(2π f t) وأقصى قيمة للـ cos هي 1.",
-            "numbers": "الشرط لعدم التشوه هو أن يبقى 2π f V_p ≤ SR (مع تحويل SR إلى V/s!)."
+            "what": "عرض النطاق المغلق للإشارة الصغيرة (f_cl).",
+            "why": "لأن استقرار وحلقة التغذية الراجعة تعتمد على معامل B = R_1/(R_1+R_f) أي 1/B = 1 + R_f/R_1 حتى للمكبر العاكس!",
+            "numbers": "حوّل f_T إلى Hz (مثلاً 1 MHz = 10⁶ Hz) واقسم على 1 + R_f/R_1.",
+            "examTrap": "فخ امتحاني لطيف: للمكبر العاكس بكسب -9، عرض النطاق هو f_T / 10 وليس f_T / 9!"
           }
         },
         {
           "name": "Maximum Distortion-Free (Full-Power) Frequency",
           "latex": "f_{\\max} = \\frac{SR}{2\\pi V_p}",
-          "note": "Above $f_{\\max}$, the output sine wave distorts into a triangle wave.",
+          "note": "Rearranged in Ex. 19(b) as $V_{p(\\max)} = SR / (2\\pi f)$; convert $\\text{V}/\\mu\\text{s} \\to \\text{V/s}$.",
           "arabic": {
             "what": "أقصى تردد يمكن إخراجه بدون تشوه معدل التغيّر (Slew-Rate Distortion) لسعة قمة V_p.",
             "why": "مستنتج مباشرة بمساواة أقصى ميل للجيبية 2π f V_p مع SR.",
             "numbers": "حوّل SR من V/μs إلى V/s بالضرب في 10⁶، وعوّض جهد القمة V_p (نصف V_pp)!",
             "examTrap": "أكبر خطأين بالامتحان: (1) نسيان الضرب في 10⁶ لتحويل μs إلى s، و(2) تعويض V_pp بدل V_p!"
           }
-        }
+        },
       ],
       "problems": [
         {

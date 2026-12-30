@@ -321,17 +321,166 @@ input[type="range"].lab-slider::-moz-range-thumb {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Subtle dot pattern for schematic/plot frames */
+/* Calm academic textbook surfaces & reusable interaction utilities */
 .paper-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-radius: 12px;
+  border-radius: 10px;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: transparent;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.nav-item:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+.nav-item-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+.nav-item-active:hover {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.chapter-trigger {
+  width: 100%;
+  text-align: left;
+  padding: 0.4rem 0.5rem;
+  border-radius: 7px;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.chapter-trigger:hover {
+  background: var(--bg-subtle);
+}
+.chapter-trigger-priority {
+  border-left-color: var(--warn);
+}
+
+.subtle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.subtle-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border-bottom: 2px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--bg-subtle) 65%, transparent);
+}
+.tab-btn-active {
+  color: var(--accent-text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.tab-btn-active:hover {
+  color: var(--accent-text);
+  background: transparent;
+}
+
+.pager-card {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  cursor: pointer;
+  max-width: 48%;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+.pager-card:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 0.625rem 0.875rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.quiz-option:hover {
+  background: var(--bg-surface);
+  border-color: var(--border-strong);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.icon-btn:hover {
+  background: var(--border-hairline);
+  color: var(--text-primary);
 }
 
 .exam-trap-box {
   background: var(--warn-bg);
   border: 1px solid var(--warn-border);
-  border-left: 4px solid var(--warn);
+  border-left: 3px solid var(--warn);
 }
 
 .focus-highlight-ring {

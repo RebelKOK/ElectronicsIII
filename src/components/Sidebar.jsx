@@ -174,15 +174,10 @@ export default function Sidebar({
                 onOpenVault();
                 onCloseMobile?.();
               }}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-xs font-semibold cursor-pointer border transition-colors"
-              style={{
-                background: 'var(--accent-soft)',
-                color: 'var(--accent-text)',
-                borderColor: 'color-mix(in srgb, var(--accent) 30%, transparent)',
-              }}
+              className="subtle-btn w-full"
             >
-              <Library size={14} />
-              <span>Global Formula Vault</span>
+              <Library size={14} style={{ color: 'var(--text-muted)' }} />
+              <span>Formula Vault</span>
             </button>
 
             {/* Chapter Tree */}
@@ -197,10 +192,7 @@ export default function Sidebar({
                     <button
                       type="button"
                       onClick={() => toggleCh(ch.id)}
-                      className="w-full text-left px-2 py-1.5 rounded-lg cursor-pointer transition-colors"
-                      style={{
-                        background: ch.priority ? 'color-mix(in srgb, var(--priority-bg) 55%, transparent)' : 'transparent',
-                      }}
+                      className={`chapter-trigger ${ch.priority ? 'chapter-trigger-priority' : ''}`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="flex items-center gap-1.5 min-w-0">
@@ -215,11 +207,11 @@ export default function Sidebar({
                         </div>
                         {ch.priority && (
                           <span
-                            className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded shrink-0"
-                            style={{ background: 'var(--priority-bg)', color: 'var(--priority-text)' }}
+                            className="shrink-0 inline-flex items-center"
+                            title="Priority exam chapter"
+                            aria-label="Priority exam chapter"
                           >
-                            <Star size={10} fill="currentColor" />
-                            <span>Priority</span>
+                            <Star size={12} style={{ color: 'var(--warn)' }} />
                           </span>
                         )}
                       </div>
@@ -240,7 +232,7 @@ export default function Sidebar({
                     </button>
 
                     {isOpen && (
-                      <div className="space-y-0.5 pl-3">
+                      <div className="space-y-0.5 pl-2.5">
                         {ch.topics.map((t) => {
                           const isActive = t.id === activeTopicId;
                           const isDone = completedTopics.includes(t.id);
@@ -250,13 +242,7 @@ export default function Sidebar({
                               key={t.id}
                               type="button"
                               onClick={() => handleSelect(t.id)}
-                              className="w-full text-left px-2.5 py-2 rounded-lg text-xs cursor-pointer transition-colors flex items-start justify-between gap-2"
-                              style={{
-                                background: isActive ? 'var(--bg-surface)' : 'transparent',
-                                color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
-                                border: isActive ? '1px solid var(--border-strong)' : '1px solid transparent',
-                                fontWeight: isActive ? 600 : 400,
-                              }}
+                              className={`nav-item ${isActive ? 'nav-item-active' : ''}`}
                             >
                               <div className="flex items-start gap-2 min-w-0">
                                 <CheckCircle2

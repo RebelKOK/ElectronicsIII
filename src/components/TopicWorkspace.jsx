@@ -7,7 +7,6 @@ import {
   HelpCircle,
   CheckCircle2,
   Circle,
-  Star,
   AlertTriangle,
   ChevronLeft,
   ChevronRight,
@@ -61,39 +60,34 @@ export default function TopicWorkspace({
   return (
     <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
       {/* Topic Header */}
-      <header className="space-y-3">
+      <header className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full" style={{ background: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}>
-              {chapter.shortTitle || chapter.title}
-            </span>
+          <div className="text-xs font-medium tracking-wide" style={{ color: 'var(--text-muted)' }}>
+            <span>{chapter.shortTitle || chapter.title}</span>
             {chapter.priority && (
-              <span
-                className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full border"
-                style={{
-                  background: 'var(--priority-bg)',
-                  color: 'var(--priority-text)',
-                  borderColor: 'var(--priority-border)',
-                }}
-              >
-                <Star size={11} fill="currentColor" />
-                <span>Priority Exam Chapter</span>
-              </span>
+              <>
+                <span className="mx-1.5 opacity-60">·</span>
+                <span style={{ color: 'var(--warn)' }}>Priority</span>
+              </>
             )}
           </div>
 
           <button
             type="button"
             onClick={() => onToggleComplete(topic.id)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition-colors"
-            style={{
-              background: isCompleted ? 'var(--success-bg)' : 'var(--bg-surface)',
-              color: isCompleted ? 'var(--success)' : 'var(--text-secondary)',
-              borderColor: isCompleted ? 'var(--success-border)' : 'var(--border-hairline)',
-            }}
+            className="subtle-btn"
+            style={
+              isCompleted
+                ? {
+                    color: 'var(--success)',
+                    background: 'var(--success-bg)',
+                    borderColor: 'var(--success-border)',
+                  }
+                : undefined
+            }
           >
             {isCompleted ? <CheckCircle2 size={14} /> : <Circle size={14} />}
-            <span>{isCompleted ? 'Completed' : 'Mark Complete'}</span>
+            <span>{isCompleted ? 'Completed' : 'Mark complete'}</span>
           </button>
         </div>
 
@@ -112,7 +106,7 @@ export default function TopicWorkspace({
 
       {/* 5 Clean Tabs */}
       <div
-        className="flex gap-1 overflow-x-auto pb-0.5"
+        className="flex gap-1 overflow-x-auto"
         style={{ borderBottom: '1px solid var(--border-hairline)' }}
         role="tablist"
       >
@@ -133,22 +127,12 @@ export default function TopicWorkspace({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(id)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer border-b-2 transition-colors shrink-0"
-              style={{
-                borderBottomColor: active ? 'var(--accent)' : 'transparent',
-                color: active ? 'var(--accent-text)' : 'var(--text-secondary)',
-              }}
+              className={`tab-btn ${active ? 'tab-btn-active' : ''}`}
             >
               <Icon size={15} />
               <span>{label}</span>
               {count !== null && (
-                <span
-                  className="text-[10.5px] font-mono px-1.5 py-0.2 rounded-full"
-                  style={{
-                    background: active ? 'var(--accent-soft)' : 'var(--bg-subtle)',
-                    color: active ? 'var(--accent-text)' : 'var(--text-muted)',
-                  }}
-                >
+                <span className="text-[11px] font-mono ml-0.5" style={{ color: 'var(--text-muted)' }}>
                   {count}
                 </span>
               )}
@@ -230,32 +214,56 @@ export default function TopicWorkspace({
       {/* TAB 2: FORMULAS */}
       {activeTab === 'formulas' && (
         <div className="space-y-3">
-          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
-            Click the circular <strong style={{ color: 'var(--accent-text)' }}>?</strong> button beside any formula to read its structured Arabic derivation &amp; unit guide.
-          </div>
-          {(topic.formulas || []).map((f, idx) => (
-            <div key={idx} className="paper-card p-4 sm:p-5 flex items-center justify-between gap-4">
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
-                  <MathText text={f.name} />
-                </div>
-                <div className="rounded-lg px-3 py-2" style={{ background: 'var(--bg-subtle)' }}>
-                  <MathBlock latex={f.latex} />
-                </div>
-                {f.note && (
-                  <p className="text-xs sm:text-sm" style={{ color: 'var(--text-secondary)' }}>
-                    <MathText text={f.note} />
-                  </p>
-                )}
-              </div>
-              <ArabicQuestionButton
-                id={`${topic.id}-formula-${idx}`}
-                title={`${topic.code} · ${f.name}`}
-                explain={f.arabic}
-                label={`Explain ${f.name} in Arabic`}
-              />
+          {(topic.formulas || []).length === 0 ? (
+            <div className="paper-card p-6 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+              No calculation formulas are required for worked problems in this topic.
             </div>
-          ))}
+          ) : (
+            <>
+              <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                Showing strictly the {topic.formulas.length} formula{topic.formulas.length === 1 ? '' : 's'} used in this topic’s worked problems. Click <strong style={{ color: 'var(--accent-text)' }}>?</strong> for the Arabic derivation &amp; unit guide.
+              </div>
+              <div className="paper-card overflow-hidden divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
+                {topic.formulas.map((f, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 sm:px-5 flex items-start justify-between gap-3.5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <span
+                        className="text-xs font-mono font-semibold pt-0.5 shrink-0 select-none"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                          <MathText text={f.name} />
+                        </div>
+                        <div className="rounded-md px-3 py-2" style={{ background: 'var(--bg-subtle)' }}>
+                          <MathBlock latex={f.latex} />
+                        </div>
+                        {f.note && (
+                          <p className="text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>
+                            <MathText text={f.note} />
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    <div className="pt-0.5 shrink-0">
+                      <ArabicQuestionButton
+                        id={`${topic.id}-formula-${idx}`}
+                        title={`${topic.code} · ${f.name}`}
+                        explain={f.arabic}
+                        label={`Explain ${f.name} in Arabic`}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
       )}
 
@@ -319,8 +327,7 @@ export default function TopicWorkspace({
           <button
             type="button"
             onClick={() => onSelectTopic(prevTopic.id)}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-left cursor-pointer max-w-[48%] transition-colors"
-            style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
+            className="pager-card text-left"
           >
             <ChevronLeft size={16} className="shrink-0" style={{ color: 'var(--text-muted)' }} />
             <div className="min-w-0">
@@ -340,8 +347,7 @@ export default function TopicWorkspace({
           <button
             type="button"
             onClick={() => onSelectTopic(nextTopic.id)}
-            className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-right cursor-pointer max-w-[48%] transition-colors ml-auto"
-            style={{ background: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
+            className="pager-card text-right ml-auto"
           >
             <div className="min-w-0">
               <div className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
