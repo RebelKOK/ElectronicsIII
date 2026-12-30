@@ -262,7 +262,7 @@ function BjtH({ x, y, w = 58, label, value, mode = 'log-fb' }) {
           </text>
         )}
         {value && (
-          <text x={x - 2} y={y + 26} textAnchor="start" fill="var(--schematic-accent)" fontSize="8.8" fontFamily="JetBrains Mono, monospace">
+          <text x={baseBarX - 4} y={y + 24} textAnchor="end" fill="var(--schematic-accent)" fontSize="8.8" fontFamily="JetBrains Mono, monospace">
             {value}
           </text>
         )}
@@ -707,33 +707,33 @@ export default function SchematicDiagram({ type = 'inverting', values = {}, capt
 
       case 'mfb-bpf':
         return (
-          <svg viewBox="0 0 440 190" className="w-full h-auto max-h-[215px]">
-            <Terminal x={36} y={96} label="V_in" />
-            <Wire d="M40 96 H62" />
-            <ResistorH x={62} y={96} w={42} label="R₁" value={v.R1} />
-            <Wire d="M104 96 H134" />
-            <Dot x={122} y={96} />
-            <ResistorV x={122} y={96} h={42} label="R₃" value={v.R3} side="left" />
-            <Ground x={122} y={138} />
-            <CapH x={134} y={96} label="C₂" value={v.C} />
-            <Wire d="M169 96 H215" />
+          <svg viewBox="0 0 445 205" className="w-full h-auto max-h-[225px]">
+            <Terminal x={34} y={114} label="V_in" />
+            <Wire d="M38 114 H50" />
+            <ResistorH x={50} y={114} w={42} label="R₁" value={v.R1} />
+            <Wire d="M92 114 H140" />
+            <Dot x={126} y={114} />
+            <ResistorV x={126} y={114} h={42} label="R₃" value={v.R3} side="left" />
+            <Ground x={126} y={156} />
+            <CapH x={140} y={114} label="C₂" value={v.C} />
+            <Wire d="M175 114 H218" />
             {/* Outer feedback path: C₁ (middle node to V_out) */}
-            <Wire d="M122 96 V34 H210" />
-            <CapH x={210} y={34} label="C₁" value={v.C} />
-            <Wire d="M245 34 H322 V110" />
+            <Wire d="M126 114 V24 H210" />
+            <CapH x={210} y={24} label="C₁" value={v.C} />
+            <Wire d="M245 24 H322 V128" />
             {/* Inner feedback path: R₂ (inverting node to V_out for DC feedback) */}
-            <Wire d="M188 96 V64 H206" />
-            <Dot x={188} y={96} />
-            <ResistorH x={206} y={64} w={46} label="R₂" value={v.R2} />
-            <Wire d="M252 64 H322" />
-            <Dot x={322} y={64} />
-            <OpAmpSymbol x={215} y={110} w={66} h={56} />
-            <Wire d="M215 124 H185 V142" />
-            <Ground x={185} y={142} />
-            <Wire d="M281 110 H374" />
-            <Dot x={322} y={110} />
-            <Terminal x={378} y={110} label="V_out" align="right" />
-            <text x={225} y={176} textAnchor="middle" fill="var(--schematic-accent)" fontSize="9.2" fontFamily="JetBrains Mono, monospace">Constraint: A₀ &lt; 2Q²</text>
+            <Wire d="M192 114 V70 H206" />
+            <Dot x={192} y={114} />
+            <ResistorH x={206} y={70} w={46} label="R₂" value={v.R2} />
+            <Wire d="M252 70 H322" />
+            <Dot x={322} y={70} />
+            <OpAmpSymbol x={218} y={128} w={66} h={56} />
+            <Wire d="M218 142 H188 V158" />
+            <Ground x={188} y={158} />
+            <Wire d="M284 128 H376" />
+            <Dot x={322} y={128} />
+            <Terminal x={380} y={128} label="V_out" align="right" />
+            <text x={225} y={194} textAnchor="middle" fill="var(--schematic-accent)" fontSize="9.2" fontFamily="JetBrains Mono, monospace">Constraint: A₀ &lt; 2Q²</text>
           </svg>
         );
 
