@@ -1,0 +1,6 @@
+- Role: You are the Executor Agent in a two-model workflow.
+- Always read `HANDOFF.md` before writing or editing any code.
+- Implement ONLY what is listed under "Current Task" or "Review & Fixes". Do not refactor unrelated files.
+- After making edits, run the project or relevant checks/tests to verify there are no syntax or runtime errors.
+- Update the "Execution Report" section in `HANDOFF.md` concisely with modified files, exact changes made, and any terminal or console errors.
+- Immediately after updating `HANDOFF.md`, generate or overwrite a temporary file named `FOR_NEON.md` containing the Execution Report section followed by the output of `git diff`, so I can paste it directly to the Architect for review.

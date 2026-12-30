@@ -1,0 +1,340 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-app: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f0eb;
+  --bg-elevated: #ffffff;
+  --bg-sidebar: #f6f4ef;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-hairline: #e2dfd7;
+  --border-strong: #cbd5e1;
+  --accent: #1d4ed8;
+  --accent-soft: #dbeafe;
+  --accent-text: #1e40af;
+  --priority-bg: #fef3c7;
+  --priority-text: #92400e;
+  --priority-border: #fcd34d;
+  --success: #15803d;
+  --success-bg: #dcfce7;
+  --success-border: #86efac;
+  --error: #b91c1c;
+  --error-bg: #fee2e2;
+  --error-border: #fca5a5;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --code-bg: #f1f5f9;
+  --schematic-bg: #fcfcfa;
+  --schematic-stroke: #1e293b;
+  --schematic-wire: #334155;
+  --schematic-accent: #1d4ed8;
+  --schematic-label: #0f172a;
+  --schematic-muted: #64748b;
+  --plot-bg: #ffffff;
+  --plot-grid: #e2e8f0;
+  --plot-axis: #334155;
+  --popover-shadow: 0 18px 42px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06);
+  --backdrop: rgba(15, 23, 42, 0.42);
+}
+
+[data-theme="dark"] {
+  --bg-app: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-subtle: #162032;
+  --bg-elevated: #243248;
+  --bg-sidebar: #111b2e;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: #2a3a52;
+  --border-strong: #3b4f6e;
+  --accent: #38bdf8;
+  --accent-soft: #0c2f47;
+  --accent-text: #7dd3fc;
+  --priority-bg: #3b2a10;
+  --priority-text: #fcd34d;
+  --priority-border: #92661a;
+  --success: #4ade80;
+  --success-bg: #064e3b;
+  --success-border: #166534;
+  --error: #f87171;
+  --error-bg: #7f1d1d;
+  --error-border: #991b1b;
+  --warn: #fbbf24;
+  --warn-bg: #2e220c;
+  --warn-border: #785513;
+  --code-bg: #0f172a;
+  --schematic-bg: #162032;
+  --schematic-stroke: #e2e8f0;
+  --schematic-wire: #cbd5e1;
+  --schematic-accent: #38bdf8;
+  --schematic-label: #f8fafc;
+  --schematic-muted: #94a3b8;
+  --plot-bg: #0f172a;
+  --plot-grid: #23334a;
+  --plot-axis: #94a3b8;
+  --popover-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --backdrop: rgba(2, 6, 23, 0.68);
+}
+
+/* Reading & Equation Scale */
+[data-scale="compact"] {
+  --font-size-body: 0.915rem;
+  --katex-scale: 0.95em;
+}
+[data-scale="standard"] {
+  --font-size-body: 1rem;
+  --katex-scale: 1.04em;
+}
+[data-scale="large"] {
+  --font-size-body: 1.1rem;
+  --katex-scale: 1.14em;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: var(--font-size-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.arabic-text {
+  font-family: "IBM Plex Sans Arabic", "Cairo", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  text-align: right;
+  line-height: 1.78;
+}
+
+.katex {
+  font-size: var(--katex-scale);
+  color: var(--text-primary);
+}
+
+.katex-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-scroll .katex-display {
+  margin: 0.2rem 0;
+  text-align: left;
+}
+
+.katex-display-center .katex-display {
+  text-align: center;
+}
+
+/* Subtle academic scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Circular '?' button hover & active */
+.q-trigger {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+.q-trigger:hover,
+.q-trigger[aria-expanded="true"] {
+  background: var(--accent);
+  color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+[data-theme="dark"] .q-trigger:hover,
+[data-theme="dark"] .q-trigger[aria-expanded="true"] {
+  color: #0f172a;
+}
+.q-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Popover & Bottom Sheet Animations */
+@keyframes popoverFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes backdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.anim-popover {
+  animation: popoverFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-sheet {
+  animation: sheetSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.anim-backdrop {
+  animation: backdropFade 0.18s ease;
+}
+
+/* MCQ Quiz Engine Animations */
+@keyframes correctPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.45);
+  }
+  40% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 10px rgba(21, 128, 61, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0);
+  }
+}
+
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.quiz-correct {
+  animation: correctPulse 0.55s ease-out forwards;
+  background-color: var(--success-bg) !important;
+  border-color: var(--success) !important;
+}
+
+.quiz-wrong {
+  animation: wrongShake 0.46s ease-in-out;
+  background-color: var(--error-bg) !important;
+  border-color: var(--error) !important;
+}
+
+.svg-draw-check {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: drawStroke 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.svg-draw-x {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  animation: drawStroke 0.28s ease-out 0.05s forwards;
+}
+
+/* Range sliders tuned for scientific workbench feel */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2.5px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease;
+}
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2.5px solid var(--bg-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Subtle dot pattern for schematic/plot frames */
+.paper-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+}
+
+.exam-trap-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-left: 4px solid var(--warn);
+}
+
+.focus-highlight-ring {
+  border-color: var(--priority-border) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--priority-border) 38%, transparent);
+}
